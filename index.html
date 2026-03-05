@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scorecard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4c5aa8 0%, #4a2c6a 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 3.5em;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .add-participant {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .reset-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .reset-btn {
+            padding: 12px 30px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #c0392b;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.98);
+        }
+
+        .add-participant input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .add-participant input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .add-participant button {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-participant button:hover {
+            background: #764ba2;
+        }
+
+        .add-participant button:active {
+            transform: scale(0.98);
+        }
+
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .participant-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .participant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .participant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .participant-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .score-label {
+            color: #888;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .exact-section {
+            text-align: center;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .exact-label {
+            color: #888;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .exact-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff9800;
+            margin: 5px 0;
+        }
+
+        .exact-controls {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .exact-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .exact-increment {
+            background: #29b6f6;
+            color: white;
+        }
+
+        .exact-increment:hover {
+            background: #0288d1;
+        }
+
+        .exact-decrement {
+            background: #ef5350;
+            color: white;
+        }
+
+        .exact-decrement:hover {
+            background: #e53935;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .increment-btn {
+            background: #51cf66;
+            color: white;
+        }
+
+        .increment-btn:hover {
+            background: #40c057;
+        }
+
+        .decrement-btn {
+            background: #ffa94d;
+            color: white;
+        }
+
+        .decrement-btn:hover {
+            background: #ff922b;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .comments-section {
+            margin-top: 15px;
+        }
+
+        .comments-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .comments-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1.05em;
+            resize: vertical;
+            min-height: 80px;
+            transition: border-color 0.3s;
+            line-height: 1.5;
+        }
+
+        .comments-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Scorecard</h1>
+
+        <div class="add-participant">
+            <input 
+                type="text" 
+                id="participantInput" 
+                placeholder="Enter participant name..."
+                onkeypress="handleKeyPress(event)"
+            >
+            <button onclick="addParticipant()">Add Participant</button>
+        </div>
+
+        <div class="reset-section" id="resetSection" style="display: none;">
+            <button class="reset-btn" onclick="resetAllScores()">Reset All Scores</button>
+        </div>
+
+        <div id="participantsContainer" class="participants-grid"></div>
+        <div id="emptyState" class="empty-state" style="display: none;">
+            Add a participant to get started!
+        </div>
+    </div>
+
+    <script>
+        // Load data from localStorage
+        function loadData() {
+            const data = localStorage.getItem('scorecard');
+            return data ? JSON.parse(data) : [];
+        }
+
+        // Save data to localStorage
+        function saveData(participants) {
+            localStorage.setItem('scorecard', JSON.stringify(participants));
+        }
+
+        // Add new participant
+        function addParticipant() {
+            const input = document.getElementById('participantInput');
+            const name = input.value.trim();
+
+            if (!name) {
+                alert('Please enter a participant name');
+                return;
+            }
+
+            const participants = loadData();
+            participants.push({
+                id: Date.now(),
+                name: name,
+                score: 0,
+                exact: 0,
+                comments: ''
+            });
+
+            saveData(participants);
+            input.value = '';
+            render();
+        }
+
+        // Handle Enter key
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                addParticipant();
+            }
+        }
+
+        // Delete participant
+        function deleteParticipant(id) {
+            if (confirm('Are you sure you want to delete this participant?')) {
+                let participants = loadData();
+                participants = participants.filter(p => p.id !== id);
+                saveData(participants);
+                render();
+            }
+        }
+
+        // Update score
+        function updateScore(id, delta) {
+            const participants = loadData();
+            const participant = participants.find(p => p.id === id);
+            if (participant) {
+                participant.score += delta;
+                saveData(participants);
+                render();
+            }
+        }
+
+        // Update exact counter
+        function updateExact(id, delta) {
+            const participants = loadData();
+            const participant = participants.find(p => p.id === id);
+            if (participant) {
+                participant.exact += delta;
+                saveData(participants);
+                render();
+            }
+        }
+
+        // Update comments
+        function updateComments(id, text) {
+            const participants = loadData();
+            const participant = participants.find(p => p.id === id);
+            if (participant) {
+                participant.comments = text;
+                saveData(participants);
+            }
+        }
+
+        // Reset all scores to 0
+        function resetAllScores() {
+            if (confirm('Are you sure you want to reset all scores and comments to 0?')) {
+                const participants = loadData();
+                participants.forEach(p => {
+                    p.score = 0;
+                    p.exact = 0;
+                    p.comments = '';
+                });
+                saveData(participants);
+                render();
+            }
+        }
+
+        // Render all participants
+        function render() {
+            const participants = loadData();
+            const container = document.getElementById('participantsContainer');
+            const emptyState = document.getElementById('emptyState');
+            const resetSection = document.getElementById('resetSection');
+
+            if (participants.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                resetSection.style.display = 'none';
+                return;
+            }
+
+            resetSection.style.display = 'flex';
+
+            emptyState.style.display = 'none';
+            container.innerHTML = participants.map(p => `
+                <div class="participant-card">
+                    <div class="participant-header">
+                        <div class="participant-name">${escapeHtml(p.name)}</div>
+                        <button class="delete-btn" onclick="deleteParticipant(${p.id})">×</button>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-label">Score</div>
+                        <div class="score-number">${p.score}</div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="btn increment-btn" onclick="updateScore(${p.id}, 1)">+ Add</button>
+                        <button class="btn decrement-btn" onclick="updateScore(${p.id}, -1)">- Remove</button>
+                    </div>
+                    
+                    <div class="exact-section">
+                        <div class="exact-label">Exact</div>
+                        <div class="exact-number">${p.exact ?? 0}</div>
+                        <div class="exact-controls">
+                            <button class="exact-btn exact-increment" onclick="updateExact(${p.id}, 1)">+</button>
+                            <button class="exact-btn exact-decrement" onclick="updateExact(${p.id}, -1)">-</button>
+                        </div>
+                    </div>
+                    
+                    <div class="comments-section">
+                        <div class="comments-label">Comments</div>
+                        <textarea 
+                            class="comments-input" 
+                            placeholder="Add extra comments..."
+                            onchange="updateComments(${p.id}, this.value)"
+                        >${escapeHtml(p.comments)}</textarea>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
